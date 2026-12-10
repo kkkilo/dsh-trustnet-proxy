@@ -1,0 +1,40 @@
+{
+  "name": "dsh-plugin-trustnet-proxy",
+  "version": "0.1.0",
+  "description": "Trust the network, not the token: expose DeepSeek Harness to a trusted private network (e.g. Tailscale) without per-visit URL tokens.",
+  "keywords": ["deepseek-harness", "dsh", "dsh-plugin", "tailscale", "reverse-proxy", "self-hosted"],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/proxy.test.mjs && node test/upgrade.test.mjs && node test/status.test.mjs && node test/logic.test.mjs && node test/state.test.mjs && node test/multi.test.mjs && node test/dynamic.test.mjs && node test/origin.test.mjs"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^18.3.0"
+  }
+}

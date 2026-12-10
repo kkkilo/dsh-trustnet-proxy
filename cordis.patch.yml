@@ -1,0 +1,11 @@
+# Installed as a bundle: this layer inserts the proxy row automatically.
+# Add one entry per address you want to expose. Port is optional (default 80,
+# so plain http://<ip> works). Set a higher port if 80 is already taken.
+- insert:
+    - id: trustnet-proxy
+      name: "dsh-plugin-trustnet-proxy"
+      config:
+        listeners:
+          - ip: ""
+          # - ip: "192.168.1.5"
+          #   port: 18080
