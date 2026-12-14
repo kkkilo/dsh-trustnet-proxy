@@ -57,7 +57,7 @@ There is deliberately no allow-list and no fallback mode. If the address is wron
 The plugin integrates through Host internals rather than a published extension API:
 
 - `webServer.register({ kind, path, handler })`, `webServer.port / host / protocol`
-- `connection.authenticatedUrl()`
+- token entry URL: `connection.authenticatedUrl()` on older releases, or the `webserver/entry-url` event (0.3+)
 - client loader registration through `window.__ModuleLoader__.load`
 - the `settings.section` slot, `require('react')`
 

@@ -1,8 +1,15 @@
 {
   "name": "dsh-plugin-trustnet-proxy",
-  "version": "0.1.0",
-  "description": "Trust the network, not the token: expose DeepSeek Harness to a trusted private network (e.g. Tailscale) without per-visit URL tokens.",
-  "keywords": ["deepseek-harness", "dsh", "dsh-plugin", "tailscale", "reverse-proxy", "self-hosted"],
+  "version": "0.1.1",
+  "description": "Trust the network, not the token: expose DeepSeek Harness to a trusted private network without per-visit URL tokens.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "private-network",
+    "reverse-proxy",
+    "self-hosted"
+  ],
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -17,7 +24,7 @@
   ],
   "scripts": {
     "build": "node build.mjs",
-    "test": "node test/proxy.test.mjs && node test/upgrade.test.mjs && node test/status.test.mjs && node test/logic.test.mjs && node test/state.test.mjs && node test/multi.test.mjs && node test/dynamic.test.mjs && node test/origin.test.mjs"
+    "test": "node test/proxy.test.mjs && node test/upgrade.test.mjs && node test/status.test.mjs && node test/logic.test.mjs && node test/state.test.mjs && node test/multi.test.mjs && node test/dynamic.test.mjs && node test/origin.test.mjs && node test/launch-url.test.mjs"
   },
   "license": "MIT",
   "engines": {
