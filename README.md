@@ -32,15 +32,39 @@ When Harness rejects the cookie, the plugin re-exchanges it once and retries. Bo
 
 ## 安装 / Install
 
-1. 在插件页添加这个包（包名，或指向固定 tag 的 git 地址）；  
-   Add the package in the Plugins page (package name, or a git spec pointing at a tagged commit).
-2. 重启一次 Harness —— 服务端部分不会热重载；  
-   Restart Harness once — the server half does not hot-reload.
-3. 打开 设置 → 信任网络代理。  
-   Open Settings → 信任网络代理.
+### 在 DeepSeek Harness 中安装 / Install in DeepSeek Harness
 
-不需要构建步骤：`lib/` 已经提交并随包发布。  
+这个插件还没有发布到 npm，请通过 GitHub 地址安装。  
+This plugin is not published to npm yet — install it from GitHub.
+
+1. 打开 DeepSeek Harness → 插件页 → 添加插件。  
+   Open DeepSeek Harness → Plugins page → Add plugin.
+2. 输入下面的 git 地址（推荐带 tag，避免跟随 main 变动）：  
+   Enter the git spec below (pinning a tag is recommended so you do not follow moving main):
+
+   ```
+   github:kkkilo/dsh-trustnet-proxy#v0.1.1
+   ```
+
+   如果输入框要求完整 URL，也可以填写：  
+   If the input expects a full URL, use:
+
+   ```
+   https://github.com/kkkilo/dsh-trustnet-proxy
+   ```
+
+3. 等安装完成后，重启一次 Harness —— 服务端部分不会热重载。  
+   After installation finishes, restart Harness once — the server half does not hot-reload.
+4. 打开 设置 → 信任网络代理。  
+   Open Settings → 信任网络代理.
+5. 在“访问地址”中填写本机在该网络里的 IP（端口留空即 80），点击“保存并检测”。  
+   Fill in this machine's IP on that network under "访问地址" (leave the port empty for 80), then click "保存并检测".
+
+安装不需要构建步骤：`lib/` 已经提交并随包发布。  
 No build step is required: `lib/` is committed and shipped as-is.
+
+如果你已经有本机源码目录，也可以在“添加插件”里直接填写目录的绝对路径。  
+If you already have the local source directory, you can also enter its absolute path in "Add plugin".
 
 ## 配置 / Configure
 
